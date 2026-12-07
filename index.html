@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b24">
+<title>Advance Birthday Wishes | Chinni ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap');
+
+:root{
+ --night:#100b24;
+ --pink:#ffb8d0;
+ --gold:#ffe1a5;
+ --lavender:#d4c0ff;
+ --cream:#fff7f0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+ font-family:'DM Sans',sans-serif;
+ color:var(--cream);
+ background:
+ radial-gradient(ellipse at 50% 100%,#65366f 0%,transparent 55%),
+ radial-gradient(ellipse at 15% 10%,#39285e 0%,transparent 45%),
+ linear-gradient(145deg,#100b24,#1b1234 60%,#25133c);
+}
+#world{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.stars{
+ position:absolute;border-radius:50%;
+ background:#fff4d2;box-shadow:0 0 12px #ffe8bb;
+ animation:twinkle 2.8s infinite ease-in-out;
+}
+@keyframes twinkle{50%{opacity:.15;transform:scale(.4)}}
+
+.cloud{
+ position:absolute;width:170px;height:48px;border-radius:50px;
+ background:linear-gradient(180deg,#f9d9ef,#bba6df);
+ opacity:.16;filter:blur(1px);
+ animation:cloudDrift 22s ease-in-out infinite alternate;
+}
+.cloud:before,.cloud:after{
+ content:"";position:absolute;border-radius:50%;background:inherit;
+}
+.cloud:before{width:75px;height:75px;left:25px;top:-35px}
+.cloud:after{width:95px;height:95px;right:18px;top:-48px}
+@keyframes cloudDrift{to{transform:translateX(70px)}}
+
+header{
+ position:fixed;top:0;left:0;right:0;z-index:10;
+ padding:19px 23px;display:flex;align-items:center;
+ justify-content:space-between;font-size:10px;
+ letter-spacing:3px;color:var(--gold);
+}
+.progress{display:flex;gap:5px}
+.progress span{
+ width:16px;height:4px;border-radius:5px;
+ background:#ffffff28;transition:.4s;
+}
+.progress span.active{width:27px;background:var(--gold)}
+
+main{
+ height:100svh;position:relative;z-index:2;
+ display:grid;place-items:center;
+ padding:70px 18px 85px;perspective:1400px;
+}
+.screen{
+ position:absolute;width:min(690px,calc(100% - 34px));
+ max-height:calc(100svh - 155px);
+ overflow-y:auto;scrollbar-width:none;
+ text-align:center;padding:5px 8px;
+ opacity:0;visibility:hidden;
+ transform:translateY(50px) rotateX(18deg) scale(.88);
+ transform-origin:50% 100%;
+ transition:opacity .6s,transform .85s cubic-bezier(.2,.85,.2,1),visibility .6s;
+}
+.screen::-webkit-scrollbar{display:none}
+.screen.active{
+ opacity:1;visibility:visible;
+ transform:translateY(0) rotateX(0) scale(1);
+}
+.screen.leave{
+ opacity:0;transform:translateY(-45px) rotateX(-22deg) scale(.9);
+}
+.eyebrow{
+ color:var(--gold);font-size:10px;
+ letter-spacing:4px;text-transform:uppercase;
+ margin-bottom:17px;
+}
+h1,h2{
+ font-family:'Cormorant Garamond',serif;
+ font-weight:500;line-height:1.04;margin:0;
+}
+h1{font-size:clamp(52px,11vw,94px)}
+h2{font-size:clamp(36px,7vw,59px)}
+p{
+ color:#e9dced;line-height:1.85;
+ font-size:clamp(14px,2.5vw,16px);
+}
+.name{color:var(--pink);text-shadow:0 0 30px #f6a9d977}
+.pink{color:var(--pink)}
+.gold{color:var(--gold)}
+
+/* 3D cartoon lantern */
+.mascot-wrap{
+ width:190px;height:210px;margin:0 auto 18px;
+ position:relative;perspective:700px;
+ animation:mascotFloat 4s ease-in-out infinite;
+}
+@keyframes mascotFloat{
+ 0%,100%{transform:translateY(0) rotate(-3deg)}
+ 50%{transform:translateY(-13px) rotate(3deg)}
+}
+.mascot{
+ position:absolute;width:118px;height:145px;
+ left:36px;top:15px;border-radius:48% 48% 42% 42%;
+ background:linear-gradient(125deg,#fff0c8 0%,#ffc2d7 43%,#a98bdc 100%);
+ box-shadow:inset -15px -12px 24px #6e478755,
+ inset 8px 7px 17px #fff8df,
+ 0 22px 45px #0005,0 0 45px #f4b6d877;
+ transform:rotateY(-14deg);
+}
+.mascot:before{
+ content:"";position:absolute;left:13px;right:13px;top:13px;
+ height:3px;border-radius:50%;background:#fff9e8bb;
+ box-shadow:0 112px 0 #fff5dc88;
+}
+.eye{
+ position:absolute;top:62px;width:9px;height:13px;
+ border-radius:50%;background:#4a3156;
+}
+.eye.left{left:35px}.eye.right{right:35px}
+.cheek{
+ position:absolute;top:83px;width:18px;height:9px;
+ border-radius:50%;background:#ff91b6aa;filter:blur(2px);
+}
+.cheek.left{left:18px}.cheek.right{right:18px}
+.smile{
+ position:absolute;left:51px;top:85px;width:16px;height:9px;
+ border-bottom:2px solid #75435c;border-radius:50%;
+}
+.mascot-top{
+ position:absolute;top:3px;left:79px;width:40px;height:13px;
+ background:linear-gradient(90deg,#ffe8b2,#e3b66e);
+ border-radius:50%;
+}
+.mascot-string{
+ position:absolute;top:156px;left:94px;height:29px;width:2px;
+ background:var(--gold);
+}
+.mascot-star{
+ position:absolute;right:3px;top:20px;color:var(--gold);
+ font-size:29px;animation:spin 7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mascot-shadow{
+ position:absolute;bottom:4px;left:44px;width:105px;height:18px;
+ border-radius:50%;background:#05030e88;filter:blur(8px);
+ animation:shadow 4s ease-in-out infinite;
+}
+@keyframes shadow{50%{transform:scale(.75);opacity:.5}}
+
+.floaty{
+ position:fixed;pointer-events:none;z-index:1;
+ font-size:27px;animation:floatUp 12s linear infinite;
+ filter:drop-shadow(0 0 10px #ffc8df77);
+}
+@keyframes floatUp{
+ 0%{transform:translateY(110vh) rotate(-20deg);opacity:0}
+ 10%{opacity:.9}
+ 90%{opacity:.8}
+ 100%{transform:translateY(-20vh) rotate(25deg);opacity:0}
+}
+
+.paper{
+ position:relative;padding:clamp(28px,6vw,46px);
+ border-radius:18px;border:1px solid #ffe1a566;
+ background:linear-gradient(145deg,#ffffff16,#ffffff06);
+ backdrop-filter:blur(16px);
+ box-shadow:0 25px 65px #0005,inset 0 0 35px #ffffff08;
+ transform-style:preserve-3d;
+}
+.paper:before{
+ content:"";position:absolute;inset:8px;
+ border:1px solid #ffe1a52a;border-radius:12px;
+ pointer-events:none;
+}
+.paper:after{
+ content:"✦";position:absolute;right:20px;top:15px;
+ color:var(--gold);font-size:20px;
+}
+.quote-mark{
+ font-family:'Cormorant Garamond',serif;
+ font-size:65px;line-height:.6;color:var(--gold);
+}
+.quote{
+ font-family:'Cormorant Garamond',serif;
+ font-size:clamp(25px,5vw,37px);
+ line-height:1.4;color:#fff4f0;margin:20px 0;
+}
+.signature{
+ color:var(--gold);font-size:11px;
+ letter-spacing:2px;margin-top:22px;
+}
+.heart{
+ display:inline-block;color:var(--pink);
+ animation:heartbeat 1.4s infinite;
+}
+@keyframes heartbeat{50%{transform:scale(1.22)}}
+
+.countdown{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:10px;margin:27px 0;
+}
+.timebox{
+ padding:17px 5px;border-radius:15px;
+ background:linear-gradient(145deg,#ffffff1b,#ffffff07);
+ border:1px solid #ffe1a566;
+ box-shadow:0 14px 30px #0003,inset 0 0 20px #ffffff0a;
+ transform:translateZ(20px);
+}
+.timebox strong{
+ display:block;font-family:'Fredoka',sans-serif;
+ font-size:clamp(28px,6vw,43px);color:var(--gold);
+}
+.timebox small{
+ display:block;font-size:9px;letter-spacing:2px;
+ color:#e6cfe9;margin-top:5px;
+}
+.count-label{font-size:11px;letter-spacing:3px;color:var(--pink)}
+
+.celebrate-title{
+ font-family:'Fredoka',sans-serif;
+ font-size:clamp(38px,8vw,65px);
+ color:#ffe6b5;
+ text-shadow:0 5px 0 #8b527b,0 0 30px #ffb7d8;
+}
+.party{
+ font-size:45px;display:inline-block;
+ animation:partyBounce 1.2s ease-in-out infinite;
+}
+@keyframes partyBounce{
+ 0%,100%{transform:translateY(0) rotate(-8deg)}
+ 50%{transform:translateY(-15px) rotate(8deg)}
+}
+#partyLayer{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+.confetti{
+ position:absolute;top:-30px;width:9px;height:15px;
+ animation:confettiFall linear forwards;
+}
+@keyframes confettiFall{
+ to{transform:translateY(115vh) rotate(900deg);opacity:.1}
+}
+.firework{
+ position:absolute;width:5px;height:5px;border-radius:50%;
+ background:var(--gold);box-shadow:0 0 20px 7px #ffdca8aa;
+ animation:burst 1.2s ease-out forwards;
+}
+@keyframes burst{
+ 0%{transform:scale(.2);opacity:1}
+ 100%{transform:scale(15);opacity:0}
+}
+.controls{
+ position:fixed;bottom:21px;left:0;right:0;
+ z-index:12;display:flex;justify-content:center;
+ align-items:center;gap:15px;
+}
+button{
+ border:1px solid #ffe1a599;color:#fff5ed;
+ background:#ffffff0c;padding:12px 24px;border-radius:30px;
+ font:600 11px 'DM Sans',sans-serif;letter-spacing:1px;
+ cursor:pointer;backdrop-filter:blur(12px);transition:.3s;
+}
+button:hover{background:#ffe1a526;transform:translateY(-3px)}
+button:disabled{opacity:.25;cursor:not-allowed;transform:none}
+#counter{font-size:10px;color:#e3d2e8;letter-spacing:2px}
+
+@media(max-width:480px){
+ header{padding:15px;font-size:9px;letter-spacing:2px}
+ main{padding:65px 12px 80px}
+ .screen{width:calc(100% - 22px);max-height:calc(100svh - 145px)}
+ .countdown{gap:6px}
+ .timebox{padding:13px 3px}
+ button{padding:11px 18px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+<div id="world"></div>
+<div id="partyLayer"></div>
+
+<header>
+ <div>ADVANCE BIRTHDAY SURPRISE <span class="pink">♡</span></div>
+ <div class="progress" id="progress"></div>
+</header>
+
+<main>
+
+<section class="screen active">
+ <div class="mascot-wrap">
+  <div class="mascot-shadow"></div>
+  <div class="mascot-top"></div>
+  <div class="mascot">
+   <i class="eye left"></i><i class="eye right"></i>
+   <i class="cheek left"></i><i class="cheek right"></i>
+   <i class="smile"></i>
+  </div>
+  <div class="mascot-string"></div>
+  <div class="mascot-star">✦</div>
+ </div>
+ <div class="eyebrow">A little celebration begins</div>
+ <h1>For <span class="name">Chinni!</span></h1>
+ <p>A magical little surprise to make your birthday countdown even more special.</p>
+ <p class="gold">Made especially for your smile <span class="heart">♡</span></p>
+</section>
+
+<section class="screen">
+ <div class="eyebrow">A little birthday wish</div>
+ <div class="paper">
+  <div class="quote-mark">“</div>
+  <div class="quote">
+   Chinni, may this new chapter bring you beautiful opportunities, peaceful days and countless reasons to feel proud of yourself.
+  </div>
+  <div class="signature">A birthday wish from Nani ♡</div>
+ </div>
+ <p>May every new beginning bring something wonderful.</p>
+</section>
+
+<section class="screen">
+ <div class="eyebrow">A little thought from Nani</div>
+ <div class="paper">
+  <div class="quote-mark">“</div>
+  <div class="quote">
+   Chinni, one thing I treasure about our friendship is that we can speak honestly, clear misunderstandings and still care about each other.
+  </div>
+  <div class="signature">Your Best Friend, Nani ♡</div>
+ </div>
+ <p>May we always keep that honesty and understanding.</p>
+</section>
+
+<section class="screen">
+ <div class="eyebrow">Wishes for your future</div>
+ <div class="paper">
+  <div class="quote-mark">“</div>
+  <div class="quote">
+   I hope you never stop believing in your abilities. May you reach the goals you quietly dream about and enjoy every little victory along the way.
+  </div>
+  <div class="signature">With warm birthday wishes ♡</div>
+ </div>
+ <p>Your dreams deserve your confidence. Keep going, Chinni!</p>
+</section>
+
+<section class="screen">
+ <div class="eyebrow">One personal birthday promise</div>
+ <div class="paper">
+  <div class="quote-mark">“</div>
+  <div class="quote">
+   No matter how busy life gets, I hope our little conversations, honest words and caring moments always remain a beautiful part of our friendship.
+  </div>
+  <div class="signature">Always your best friend, Nani ♡</div>
+ </div>
+ <p>And please remember to eat on time and take good care of yourself.</p>
+</section>
+
+<section class="screen">
+ <div class="eyebrow">A birthday letter for you</div>
+ <div class="paper">
+  <h2>Dear <span class="name">Chinni,</span></h2>
+  <p>
+   Before your special day arrives, I want to wish you a future full of happiness, good health, confidence and success.
+  </p>
+  <p>
+   May you find the courage to make your own decisions, the strength to move through difficult days and the freedom to enjoy the things that make you happy.
+  </p>
+  <p>
+   Thank you for being such a special part of my life. I truly value our friendship and the little moments we share.
+  </p>
+  <p class="pink">Keep smiling, keep growing and never forget how special you are. ♡</p>
+  <div class="signature">Your Best Friend, Nani ♡</div>
+ </div>
+</section>
+
+<section class="screen">
+ <div class="eyebrow">The special day is getting closer</div>
+ <div class="mascot-wrap" style="transform:scale(.75);margin-top:-12px;margin-bottom:0">
+  <div class="mascot-shadow"></div>
+  <div class="mascot-top"></div>
+  <div class="mascot">
+   <i class="eye left"></i><i class="eye right"></i>
+   <i class="cheek left"></i><i class="cheek right"></i>
+   <i class="smile"></i>
+  </div>
+  <div class="mascot-string"></div>
+  <div class="mascot-star">✦</div>
+ </div>
+ <h2>Counting down to <span class="name">your day!</span></h2>
+ <p class="count-label">26 DECEMBER 2026</p>
+ <div class="countdown">
+  <div class="timebox"><strong id="days">00</strong><small>DAYS</small></div>
+  <div class="timebox"><strong id="hours">00</strong><small>HOURS</small></div>
+  <div class="timebox"><strong id="minutes">00</strong><small>MINUTES</small></div>
+  <div class="timebox"><strong id="seconds">00</strong><small>SECONDS</small></div>
+ </div>
+ <p>Every second brings us closer to your beautiful celebration!</p>
+</section>
+
+<section class="screen" id="finalScreen">
+ <div class="party">🎉 🎈 🎊</div>
+ <div class="eyebrow">A grand little celebration</div>
+ <h1 class="celebrate-title">CHINNI!</h1>
+ <h2>It's almost <span class="name">your day!</span></h2>
+ <p>
+  May your days be brighter,<br>
+  your dreams bigger and your smile brighter than ever.
+ </p>
+ <div class="paper" style="margin-top:22px">
+  <div style="font-size:42px">🎂 <span class="heart">♡</span> 🎂</div>
+  <h2 style="font-size:35px;color:var(--gold)">Advance Happy Birthday!</h2>
+  <p>Wishing you endless happiness, good health and success, Chinni!</p>
+  <div class="signature">YOUR BEST FRIEND, NANI ♡</div>
+ </div>
+ <p class="pink">A little early, but with lots of care and wishes! ♡</p>
+</section>
+
+</main>
+
+<div class="controls">
+ <button id="back" onclick="move(-1)" disabled>← BACK</button>
+ <span id="counter">01 / 08</span>
+ <button id="next" onclick="move(1)">NEXT →</button>
+</div>
+
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+const progress=document.getElementById('progress');
+const back=document.getElementById('back');
+const next=document.getElementById('next');
+const counter=document.getElementById('counter');
+const partyLayer=document.getElementById('partyLayer');
+let current=0;
+let busy=false;
+let partyStarted=false;
+
+screens.forEach((_,i)=>{
+ const dot=document.createElement('span');
+ if(i===0)dot.classList.add('active');
+ progress.appendChild(dot);
+});
+
+function update(){
+ screens.forEach((screen,i)=>{
+  screen.classList.toggle('active',i===current);
+  screen.classList.remove('leave');
+ });
+ [...progress.children].forEach((dot,i)=>{
+  dot.classList.toggle('active',i===current);
+ });
+ back.disabled=current===0;
+ next.disabled=current===screens.length-1;
+ next.textContent=current===screens.length-1?'FINISHED':'NEXT →';
+ counter.textContent=String(current+1).padStart(2,'0')+
+ ' / '+String(screens.length).padStart(2,'0');
+
+ if(current===screens.length-1&&!partyStarted){
+  partyStarted=true;
+  celebrate();
+ }
+}
+
+function move(direction){
+ if(busy)return;
+ const target=current+direction;
+ if(target<0||target>=screens.length)return;
+ busy=true;
+ screens[current].classList.add('leave');
+ setTimeout(()=>{
+  current=target;
+  update();
+  busy=false;
+ },380);
+}
+
+document.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight')move(1);
+ if(e.key==='ArrowLeft')move(-1);
+});
+
+// Background stars
+const world=document.getElementById('world');
+for(let i=0;i<75;i++){
+ const star=document.createElement('i');
+ star.className='stars';
+ const size=1+Math.random()*3;
+ star.style.width=size+'px';
+ star.style.height=size+'px';
+ star.style.left=Math.random()*100+'%';
+ star.style.top=Math.random()*100+'%';
+ star.style.animationDelay=Math.random()*4+'s';
+ world.appendChild(star);
+}
+
+// Floating clouds
+for(let i=0;i<5;i++){
+ const cloud=document.createElement('div');
+ cloud.className='cloud';
+ cloud.style.left=(Math.random()*85)+'%';
+ cloud.style.top=(10+Math.random()*75)+'%';
+ cloud.style.animationDelay=(-Math.random()*15)+'s';
+ world.appendChild(cloud);
+}
+
+// Floating decorations
+const symbols=['♡','✦','⭐','🎈','✨','🌸','🎀'];
+for(let i=0;i<15;i++){
+ const item=document.createElement('div');
+ item.className='floaty';
+ item.textContent=symbols[i%symbols.length];
+ item.style.left=Math.random()*100+'%';
+ item.style.animationDuration=(13+Math.random()*17)+'s';
+ item.style.animationDelay=(-Math.random()*25)+'s';
+ item.style.fontSize=(17+Math.random()*19)+'px';
+ world.appendChild(item);
+}
+
+// Countdown to midnight in India
+function updateCountdown(){
+ const target=new Date('2026-12-26T00:00:00+05:30').getTime();
+ const now=Date.now();
+ let diff=Math.max(0,target-now);
+
+ const d=Math.floor(diff/86400000);
+ const h=Math.floor((diff%86400000)/3600000);
+ const m=Math.floor((diff%3600000)/60000);
+ const s=Math.floor((diff%60000)/1000);
+
+ document.getElementById('days').textContent=String(d).padStart(2,'0');
+ document.getElementById('hours').textContent=String(h).padStart(2,'0');
+ document.getElementById('minutes').textContent=String(m).padStart(2,'0');
+ document.getElementById('seconds').textContent=String(s).padStart(2,'0');
+
+ if(diff===0){
+  document.querySelector('.count-label').textContent='TODAY IS YOUR SPECIAL DAY!';
+ }
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+// Final screen celebration
+function celebrate(){
+ partyLayer.innerHTML='';
+ const colors=['#ffb8d0','#ffe1a5','#d4c0ff','#a9e9df','#ffffff'];
+
+ for(let i=0;i<120;i++){
+  const conf=document.createElement('div');
+  conf.className='confetti';
+  conf.style.left=Math.random()*100+'%';
+  conf.style.background=colors[Math.floor(Math.random()*colors.length)];
+  conf.style.animationDuration=(3+Math.random()*4)+'s';
+  conf.style.animationDelay=Math.random()*2+'s';
+  conf.style.borderRadius=Math.random()>.5?'50%':'2px';
+  partyLayer.appendChild(conf);
+ }
+
+ for(let i=0;i<18;i++){
+  const balloon=document.createElement('div');
+  balloon.className='floaty';
+  balloon.textContent=['🎈','🎉','🎊','💖','⭐'][i%5];
+  balloon.style.left=Math.random()*95+'%';
+  balloon.style.animationDuration=(8+Math.random()*8)+'s';
+  balloon.style.animationDelay=(-Math.random()*5)+'s';
+  balloon.style.fontSize=(28+Math.random()*20)+'px';
+  partyLayer.appendChild(balloon);
+ }
+
+ for(let i=0;i<9;i++){
+  setTimeout(()=>{
+   const fw=document.createElement('div');
+   fw.className='firework';
+   fw.style.left=(10+Math.random()*80)+'%';
+   fw.style.top=(10+Math.random()*65)+'%';
+   partyLayer.appendChild(fw);
+   setTimeout(()=>fw.remove(),1400);
+  },i*450);
+ }
+}
+</script>
+</body>
+</html>
